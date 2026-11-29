@@ -71,7 +71,7 @@ try {
     startup.memory = memory.wasmMemory ? '128 MiB ban đầu / tối đa 512 MiB' : '128 MiB ban đầu / tối đa 2048 MiB';
     startup.stage = 'import-launcher';
     setStatus('Đang tải dữ liệu game. Lần đầu có thể mất vài phút…');
-    await import('./nostalgist.js?v=20261115-asset-chunks-1');
+    await import('./nostalgist.js?v=20261129-saves-1');
   }
 } catch (error) {
   console.error('Game startup failed', error);
