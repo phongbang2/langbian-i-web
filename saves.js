@@ -49,10 +49,14 @@ export async function restoreSaves(emulator, directories) {
     }
   }
 
-  let writing = false;
-  async function persist() {
-    if (writing) return;
-    writing = true;
+  let pendingWrite;
+  function persist() {
+    if (!pendingWrite) {
+      pendingWrite = persistFiles().finally(() => { pendingWrite = null; });
+    }
+    return pendingWrite;
+  }
+  async function persistFiles() {
     try {
       const files = [];
       for (const directory of directories) collect(directory, files);
@@ -75,12 +79,23 @@ export async function restoreSaves(emulator, directories) {
     } catch (error) {
       console.error('Save persistence failed', error);
       status.textContent = 'Chưa ghi được dữ liệu lưu. Hãy giữ trang mở và kiểm tra dung lượng trình duyệt.';
-    } finally {
-      writing = false;
+      return false;
     }
   }
   return {
     start() {
+      const githubButton = document.createElement('button');
+      githubButton.type = 'button';
+      githubButton.textContent = 'Lưu GitHub';
+      githubButton.addEventListener('click', async () => {
+        githubButton.disabled = true;
+        if (await persist() === false) {
+          githubButton.disabled = false;
+          return;
+        }
+        location.href = 'github-saves.html';
+      });
+      document.querySelector('#toolbar nav').prepend(githubButton);
       setInterval(persist, 1000);
       document.addEventListener('visibilitychange', persist);
       window.addEventListener('pagehide', persist);

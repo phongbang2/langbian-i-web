@@ -28,6 +28,10 @@ Bản `ios-memory-1` cấp trước 128 MiB bộ nhớ cho iPhone/iPad, cho phé
 
 Nếu thấy `Out of memory`, đóng các tab game và thoát hẳn Safari từ màn hình đa nhiệm rồi mở lại link. [WebKit ghi nhận lỗi giữ bộ nhớ sau khi tải lại trên iOS 17](https://bugs.webkit.org/show_bug.cgi?id=222097). Khả năng chạy trên thiết bị Apple thật vẫn cần người dùng xác nhận; kiểm thử Chromium với cấu hình bộ nhớ iPad không thay thế kiểm thử Safari trên thiết bị.
 
+## Lưu giữa các thiết bị
+
+Trong game chọn **Lưu lại**, đợi báo đã lưu trên trình duyệt, rồi bấm **Lưu GitHub**. Trang này dùng kho riêng tư `phongbang2/langbian-i-saves`. Tạo fine-grained personal access token với quyền **Contents: Read and write** cho riêng kho đó, nhập mã để kết nối và chọn **Gửi bản lưu**. Trên thiết bị khác mở `github-saves.html`, kết nối, chọn **Lấy bản lưu**, sau đó quay về game và chọn **Tiếp tục**. Mã truy cập chỉ ở trong bộ nhớ của trang đang mở. Các lần cập nhật bản lưu được giữ trong lịch sử Git của kho riêng tư. Khi hai thiết bị cùng cập nhật một phiên bản, GitHub từ chối lần ghi dùng phiên bản cũ để người chơi kiểm tra lại.
+
 ## Xuất bản
 
 GitHub Pages phục vụ nhánh `main`, thư mục gốc. `.nojekyll` giữ nguyên các tệp nhị phân. Gói game chia thành 9 phần trong `game-parts/`, lõi WebAssembly chia thành 3 phần trong `wasm-parts/`. Mỗi phần tối đa 16 MiB. Trình khởi chạy ghép các phần và dùng mã SHA-256 để nhận diện phiên bản bộ nhớ đệm; dữ liệu đã được đối chiếu mã băm trước khi xuất bản.

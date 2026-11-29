@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Bản lưu GitHub · LangBiAn I</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0 auto; max-width: 640px; padding: 24px; background: #211b16; color: #fff0ce; font: 17px/1.6 system-ui; }
+  h1 { font-size: 1.6rem; }
+  button, a, input { font: inherit; color: inherit; }
+  input { box-sizing: border-box; width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #a3834a; background: #16120f; border-radius: 8px; }
+  button { padding: 12px 16px; margin: 6px 6px 6px 0; border: 1px solid #a3834a; border-radius: 8px; background: #3b2e20; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { min-height: 3em; }
+  #back { display: inline-block; margin-top: 24px; }
+  summary { cursor: pointer; }
+</style>
+<h1>Bản lưu GitHub</h1>
+<p>Trên máy vừa chơi, chọn “Gửi bản lưu”. Trên thiết bị khác, chọn “Lấy bản lưu”, rồi quay về game và chọn “Tiếp tục”.</p>
+<p>Kho riêng tư <strong>phongbang2/langbian-i-saves</strong>.</p>
+<details>
+  <summary>Kết nối lần đầu</summary>
+  <ol>
+    <li>Mở <a href="https://github.com/settings/personal-access-tokens/new?name=LangBiAn%20Save&amp;description=Save%20LangBiAn%20I%20progress&amp;target_name=phongbang2&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener noreferrer">trang tạo mã GitHub</a>.</li>
+    <li>Trong Repository access chọn <strong>Only select repositories</strong>, chọn <strong>langbian-i-saves</strong>.</li>
+    <li>Kiểm tra quyền <strong>Contents → Read and write</strong>, rồi tạo mã.</li>
+    <li>Dán mã vào ô bên dưới trên thiết bị muốn gửi hoặc lấy bản lưu.</li>
+  </ol>
+  <p>Mã chỉ được giữ trong bộ nhớ của trang đang mở. Khi quay lại trang này, bạn nhập lại mã để kết nối.</p>
+</details>
+<form id="connection">
+  <label for="github-token">Mã truy cập GitHub</label>
+  <input id="github-token" type="password" autocomplete="off" spellcheck="false" required>
+  <button id="connect" type="submit">Kết nối</button>
+  <button id="disconnect" type="button" hidden>Ngắt kết nối</button>
+</form>
+<p id="remote-info">Kết nối để xem bản lưu trên GitHub.</p>
+<div>
+  <button id="upload" type="button" disabled>Gửi bản lưu</button>
+  <button id="download" type="button" disabled>Lấy bản lưu</button>
+</div>
+<p id="status" role="status">Hãy lưu trong game trước khi chuyển sang thiết bị khác.</p>
+<p>Đóng các tab game khác trước khi lấy bản lưu.</p>
+<a id="back" href="play.html">Quay về game</a>
+<script type="module" src="github-saves.js"></script>
+</html>
